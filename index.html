@@ -1,297 +1,58 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AprendeLibre | Escuela Virtual & Gamificación</title>
-    <!-- Tailwind CSS para diseño moderno y responsivo -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Iconos de Phosphor Icons -->
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #0f172a; /* Fondo oscuro estilo plataforma moderna */
-            color: #f8fafc;
-        }
-        .glass-card {
-            background: rgba(30, 41, 59, 0.7);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Escuela Virtual</title>
+  <meta name="description" content="Escuela virtual gratuita con IA">
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
+  <header class="top">
+    <h1>📚 Escuela Virtual</h1>
+    <div class="stats">
+      <span id="nivel">Nivel 1</span>
+      <span id="racha">🔥 0</span>
+    </div>
+  </header>
 
-    <!-- Barra de Navegación Superior -->
-    <nav class="border-b border-slate-800 bg-slate-900/90 sticky top-0 z-50 backdrop-blur-md">
-        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-            <div class="flex items-center gap-2">
-                <div class="bg-indigo-600 p-2 rounded-xl">
-                    <i class="ph-bold ph-graduation-cap text-2xl text-white"></i>
-                </div>
-                <span class="font-extrabold text-xl tracking-tight">Aprende<span class="text-indigo-400">Libre</span></span>
-            </div>
+  <main>
+    <section class="card">
+      <div class="row"><strong id="xpTexto">0 XP</strong><small id="xpSig"></small></div>
+      <div class="barra"><div id="xpBarra"></div></div>
+    </section>
 
-            <!-- Barra de Gamificación (Nivel y XP) -->
-            <div class="flex items-center gap-4 bg-slate-800 px-4 py-2 rounded-full border border-slate-700">
-                <div class="flex items-center gap-1.5 text-amber-400 font-bold text-sm">
-                    <i class="ph-fill ph-fire text-lg"></i>
-                    <span id="streak-count">1 día</span>
-                </div>
-                <div class="h-4 w-[1px] bg-slate-700"></div>
-                <div class="flex items-center gap-2">
-                    <span class="text-xs font-bold bg-indigo-600 px-2 py-0.5 rounded-md">LVL <span id="user-level">1</span></span>
-                    <div class="w-24 bg-slate-700 h-2.5 rounded-full overflow-hidden">
-                        <div id="xp-bar" class="bg-emerald-400 h-full transition-all duration-300" style="width: 20%;"></div>
-                    </div>
-                    <span class="text-xs text-slate-300 font-semibold"><span id="user-xp">20</span>/100 XP</span>
-                </div>
-            </div>
-        </div>
-    </nav>
+    <section class="card">
+      <h2>⏱️ Sesión de estudio</h2>
+      <div id="reloj">25:00</div>
+      <select id="materiaSel"></select>
+      <div class="row">
+        <button id="btnIniciar">Iniciar</button>
+        <button id="btnReset" class="sec">Reiniciar</button>
+      </div>
+      <small>Completar 25 min = +50 XP</small>
+    </section>
 
-    <!-- Contenido Principal -->
-    <main class="flex-grow max-w-6xl mx-auto w-full px-4 py-8 space-y-10">
+    <section class="card">
+      <h2>🗂️ Materias</h2>
+      <form id="formMateria" class="row">
+        <input id="nuevaMateria" placeholder="Ej: Matemáticas" required>
+        <button>Añadir</button>
+      </form>
+      <ul id="listaMaterias"></ul>
+    </section>
 
-        <!-- Hero / Bienvenida -->
-        <section class="text-center max-w-2xl mx-auto space-y-4">
-            <span class="inline-block bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 text-xs font-bold px-3 py-1 rounded-full">
-                🚀 Educación Gratuita y del Futuro
-            </span>
-            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight">
-                Aprende lo que la escuela tradicional <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-emerald-400">no te enseña.</span>
-            </h1>
-            <p class="text-slate-400 text-sm md:text-base">
-                Organiza tus estudios, sube de nivel completando retos reales y potencia tu aprendizaje con herramientas de Inteligencia Artificial.
-            </p>
-        </section>
+    <section class="card">
+      <h2>✅ Tareas</h2>
+      <form id="formTarea" class="row">
+        <input id="nuevaTarea" placeholder="Nueva tarea" required>
+        <button>Añadir</button>
+      </form>
+      <ul id="listaTareas"></ul>
+      <small>Cada tarea completada = +10 XP</small>
+    </section>
+  </main>
 
-        <!-- Grid Principal: Organización + Tutor IA -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            
-            <!-- Columna 1 y 2: Misiones Diarias (Organización + Gamificación) -->
-            <div class="lg:col-span-2 glass-card rounded-2xl p-6 space-y-5">
-                <div class="flex justify-between items-center">
-                    <div>
-                        <h2 class="text-xl font-bold flex items-center gap-2">
-                            <i class="ph-duotone ph-check-square-offset text-emerald-400 text-2xl"></i>
-                            Misiones de Estudio
-                        </h2>
-                        <p class="text-xs text-slate-400">Completa tus tareas para ganar experiencia (+25 XP)</p>
-                    </div>
-                </div>
-
-                <!-- Formulario para agregar tarea -->
-                <form id="task-form" class="flex gap-2">
-                    <input type="text" id="task-input" placeholder="Ej: Repasar álgebra 25 min, Leer sobre finanzas..." required
-                        class="flex-grow bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-indigo-500">
-                    <button type="submit" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-5 py-3 rounded-xl text-sm transition flex items-center gap-1">
-                        <i class="ph-bold ph-plus"></i> Agregar
-                    </button>
-                </form>
-
-                <!-- Lista de Tareas -->
-                <ul id="task-list" class="space-y-2.5">
-                    <!-- Las tareas se generan aquí con JS -->
-                </ul>
-            </div>
-
-            <!-- Columna 3: Módulo Tutor IA (Base para conectar API en el futuro) -->
-            <div class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-4 border-indigo-500/30">
-                <div class="space-y-2">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-400 flex items-center gap-1">
-                            <i class="ph-fill ph-sparkle"></i> Tutor IA (Beta)
-                        </span>
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    </div>
-                    <h3 class="text-lg font-bold">¿Qué quieres dominar hoy?</h3>
-                    <p class="text-xs text-slate-400">Pídele un plan de estudio rápido o que te explique un tema difícil como si tuvieras 12 años.</p>
-                </div>
-
-                <div id="ai-response-box" class="bg-slate-900/90 rounded-xl p-4 text-xs text-slate-300 h-40 overflow-y-auto border border-slate-800 space-y-2">
-                    <p class="text-indigo-400 font-semibold">🤖 Guía Virtual:</p>
-                    <p>¡Hola! Escribe abajo qué materia o habilidad quieres aprender hoy y te daré una técnica de estudio rápida.</p>
-                </div>
-
-                <div class="flex gap-2">
-                    <input type="text" id="ai-prompt" placeholder="Ej: Programación, Inglés..." 
-                        class="flex-grow bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs focus:outline-none focus:border-indigo-500">
-                    <button onclick="askMockAI()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2.5 rounded-xl text-xs transition">
-                        Generar
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Sección: Rutas de Aprendizaje (Materias Alternativas y Tradicionales) -->
-        <section class="space-y-4">
-            <div class="flex justify-between items-end">
-                <div>
-                    <h2 class="text-2xl font-bold">Rutas de Aprendizaje</h2>
-                    <p class="text-sm text-slate-400">Áreas clave para el mundo real y refuerzo académico</p>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                <!-- Tarjeta 1 -->
-                <div class="glass-card p-5 rounded-2xl hover:border-indigo-500/50 transition cursor-pointer group">
-                    <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition">
-                        <i class="ph-duotone ph-coins"></i>
-                    </div>
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Vida Real</span>
-                    <h3 class="font-bold text-lg mt-1">Educación Financiera</h3>
-                    <p class="text-xs text-slate-400 mt-2">Ahorro, inflación, presupuestos personales y cómo funciona el dinero.</p>
-                </div>
-
-                <!-- Tarjeta 2 -->
-                <div class="glass-card p-5 rounded-2xl hover:border-indigo-500/50 transition cursor-pointer group">
-                    <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition">
-                        <i class="ph-duotone ph-code"></i>
-                    </div>
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-400">Tecnología</span>
-                    <h3 class="font-bold text-lg mt-1">Lógica y Código</h3>
-                    <p class="text-xs text-slate-400 mt-2">Aprende a programar desde cero y a crear herramientas con Inteligencia Artificial.</p>
-                </div>
-
-                <!-- Tarjeta 3 -->
-                <div class="glass-card p-5 rounded-2xl hover:border-indigo-500/50 transition cursor-pointer group">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition">
-                        <i class="ph-duotone ph-brain"></i>
-                    </div>
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Desarrollo Personal</span>
-                    <h3 class="font-bold text-lg mt-1">Aprender a Aprender</h3>
-                    <p class="text-xs text-slate-400 mt-2">Técnica Pomodoro, repetición espaciada, gestión del tiempo y hábitos.</p>
-                </div>
-
-                <!-- Tarjeta 4 -->
-                <div class="glass-card p-5 rounded-2xl hover:border-indigo-500/50 transition cursor-pointer group">
-                    <div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition">
-                        <i class="ph-duotone ph-atom"></i>
-                    </div>
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-rose-400">Base Académica</span>
-                    <h3 class="font-bold text-lg mt-1">Ciencias y Matemáticas</h3>
-                    <p class="text-xs text-slate-400 mt-2">Explicaciones visuales y prácticas de física, química y matemáticas de bachillerato.</p>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="border-t border-slate-800 py-6 text-center text-xs text-slate-500">
-        <p>Construido con propósito desde Venezuela 🇻🇪 • En constante desarrollo</p>
-    </footer>
-
-    <!-- Lógica de Gamificación y Tareas (Guardado en el navegador con LocalStorage) -->
-    <script>
-        // Estado inicial del estudiante
-        let state = JSON.parse(localStorage.getItem('aprendeLibreState')) || {
-            xp: 20,
-            level: 1,
-            tasks: [
-                { id: 1, text: "Definir mi meta de estudio de esta semana", completed: false },
-                { id: 2, text: "Explorar el módulo de Educación Financiera", completed: false }
-            ]
-        };
-
-        function saveState() {
-            localStorage.setItem('aprendeLibreState', JSON.stringify(state));
-            render();
-        }
-
-        function addXP(amount) {
-            state.xp += amount;
-            if (state.xp >= 100) {
-                state.level += Math.floor(state.xp / 100);
-                state.xp = state.xp % 100;
-                alert(`🎉 ¡SUBISTE DE NIVEL! Ahora eres Nivel ${state.level}. ¡Sigue así!`);
-            }
-            saveState();
-        }
-
-        function toggleTask(id) {
-            const task = state.tasks.find(t => t.id === id);
-            if (task && !task.completed) {
-                task.completed = true;
-                addXP(25); // Suma 25 XP al completar
-            }
-        }
-
-        function deleteTask(id) {
-            state.tasks = state.tasks.filter(t => t.id !== id);
-            saveState();
-        }
-
-        document.getElementById('task-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const input = document.getElementById('task-input');
-            if (input.value.trim() !== '') {
-                state.tasks.push({
-                    id: Date.now(),
-                    text: input.value.trim(),
-                    completed: false
-                });
-                input.value = '';
-                saveState();
-            }
-        });
-
-        // Simulador de respuesta IA (Luego aquí conectarás una API real)
-        function askMockAI() {
-            const prompt = document.getElementById('ai-prompt').value.trim();
-            const box = document.getElementById('ai-response-box');
-            if (!prompt) return;
-
-            box.innerHTML = `<p class="text-slate-400 animate-pulse">Pensando ruta de aprendizaje para "${prompt}"...</p>`;
-            
-            setTimeout(() => {
-                box.innerHTML = `
-                    <p class="text-indigo-400 font-semibold">🤖 Plan rápido para ${prompt}:</p>
-                    <p>1. <b>20 min de teoría:</b> Busca los 3 conceptos base de ${prompt}.</p>
-                    <p>2. <b>25 min de práctica:</b> Haz un ejercicio sin mirar apuntes (Active Recall).</p>
-                    <p>3. <b>5 min de enseñanza:</b> Explícalo en voz alta con tus propias palabras.</p>
-                `;
-                document.getElementById('ai-prompt').value = '';
-            }, 600);
-        }
-
-        function render() {
-            // Actualizar barra de XP y Nivel
-            document.getElementById('user-level').innerText = state.level;
-            document.getElementById('user-xp').innerText = state.xp;
-            document.getElementById('xp-bar').style.width = `${state.xp}%`;
-
-            // Renderizar tareas
-            const list = document.getElementById('task-list');
-            list.innerHTML = '';
-
-            if (state.tasks.length === 0) {
-                list.innerHTML = `<p class="text-xs text-slate-500 text-center py-4">No tienes misiones pendientes. ¡Agrega una arriba!</p>`;
-                return;
-            }
-
-            state.tasks.forEach(task => {
-                const li = document.createElement('li');
-                li.className = `flex items-center justify-between p-3.5 rounded-xl border ${task.completed ? 'bg-slate-900/40 border-slate-800 text-slate-500 line-through' : 'bg-slate-800/80 border-slate-700 text-slate-100'}`;
-                
-                li.innerHTML = `
-                    <div class="flex items-center gap-3 cursor-pointer flex-grow" onclick="toggleTask(${task.id})">
-                        <i class="ph-bold ${task.completed ? 'ph-check-circle text-emerald-400' : 'ph-circle text-slate-400'} text-xl"></i>
-                        <span class="text-sm">${task.text}</span>
-                    </div>
-                    <button onclick="deleteTask(${task.id})" class="text-slate-500 hover:text-rose-400 transition px-2" title="Eliminar">
-                        <i class="ph-bold ph-trash"></i>
-                    </button>
-                `;
-                list.appendChild(li);
-            });
-        }
-
-        // Iniciar aplicación
-        render();
-    </script>
+  <script src="app.js"></script>
 </body>
-  </html>
+</html>
