@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aprender a Aprender | AprendeLibre</title>
+    <title>Memoria y Active Recall | AprendeLibre</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <style>
@@ -17,11 +17,11 @@
 
     <nav class="border-b border-white/10 bg-[#090d16]/80 sticky top-0 z-50 backdrop-blur-xl">
         <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
-            <a href="../../index.html" class="inline-flex items-center gap-2 text-sm font-bold text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 px-4 py-2 rounded-xl transition">
+            <a href="../../" class="inline-flex items-center gap-2 text-sm font-bold text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 px-4 py-2 rounded-xl transition">
                 <i class="ph-bold ph-arrow-left"></i> Volver al Campus
             </a>
             <span class="text-xs font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-3 py-1 rounded-full">
-                Plugin: Mentalidad
+                Mentalidad • Módulo 1
             </span>
         </div>
     </nav>
@@ -31,19 +31,18 @@
             <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl">
                 <i class="ph-duotone ph-brain"></i>
             </div>
-            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-white">Aprender a Aprender</h1>
-            <p class="text-slate-400 text-sm md:text-base">Domina las técnicas científicas de estudio para retener información sin pasar horas sufriendo frente a un cuaderno.</p>
+            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-white">Active Recall y Memoria</h1>
+            <p class="text-slate-400 text-sm md:text-base">Deja de perder tiempo releyendo apuntes y entrena tu cerebro para recordar cualquier tema a largo plazo.</p>
         </div>
 
-        <div class="space-y-4">
-            <div class="glass-card p-6 rounded-3xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                <div class="space-y-1">
-                    <span class="text-xs font-bold text-emerald-400">LECCIÓN 01</span>
-                    <h3 class="text-lg font-bold">Active Recall y Repetición Espaciada</h3>
-                    <p class="text-xs text-slate-400">Por qué releer tus apuntes no funciona y cómo entrenar tu cerebro para recordar de verdad.</p>
-                </div>
-                <button onclick="completarLeccion(this, 50)" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold px-5 py-2.5 rounded-xl text-xs transition shrink-0 cursor-pointer">
-                    Completar (+50 XP)
+        <div class="glass-card p-6 rounded-3xl space-y-4">
+            <p class="text-sm text-slate-300 leading-relaxed">
+                El cerebro aprende cuando hace el esfuerzo de extraer información, no cuando la vuelve a leer pasivamente. Cierra el cuaderno e intenta explicar lo que leíste con tus propias palabras.
+            </p>
+            
+            <div class="pt-4 border-t border-white/10 flex flex-wrap justify-between items-center gap-4">
+                <button onclick="completarLeccion(this, 50)" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold px-5 py-2.5 rounded-xl text-xs transition cursor-pointer">
+                    Completar Módulo (+50 XP)
                 </button>
             </div>
         </div>
