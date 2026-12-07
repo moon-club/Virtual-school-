@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Algoritmos y Lógica | AprendeLibre</title>
+    <title>Ecuaciones sin Miedo | AprendeLibre</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <style>
@@ -20,28 +20,28 @@
             <a href="../../" class="inline-flex items-center gap-2 text-sm font-bold text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 px-4 py-2 rounded-xl transition">
                 <i class="ph-bold ph-arrow-left"></i> Volver al Campus
             </a>
-            <span class="text-xs font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 px-3 py-1 rounded-full">
-                Tecnología • Módulo 1
+            <span class="text-xs font-bold bg-rose-500/10 text-rose-400 border border-rose-500/20 px-3 py-1 rounded-full">
+                Académico • Módulo 1
             </span>
         </div>
     </nav>
 
     <main class="flex-grow max-w-4xl mx-auto w-full px-4 py-10 space-y-8">
         <div class="space-y-3">
-            <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center text-2xl">
-                <i class="ph-duotone ph-code"></i>
+            <div class="w-12 h-12 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-400 flex items-center justify-center text-2xl">
+                <i class="ph-duotone ph-atom"></i>
             </div>
-            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-white">Algoritmos y Pensamiento Lógico</h1>
-            <p class="text-slate-400 text-sm md:text-base">Aprende cómo piensan las computadoras y cómo dividir problemas difíciles en pasos simples.</p>
+            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-white">Ecuaciones: El Arte de Equilibrar</h1>
+            <p class="text-slate-400 text-sm md:text-base">Olvídate de memorizar reglas raras: entiende las matemáticas como una balanza visual.</p>
         </div>
 
         <div class="glass-card p-6 rounded-3xl space-y-4">
             <p class="text-sm text-slate-300 leading-relaxed">
-                Un algoritmo no es más que una receta paso a paso para resolver un problema. Antes de escribir una sola línea de código, un buen programador diseña la lógica.
+                Una ecuación es simplemente una balanza en equilibrio. Si quitas un peso de un lado, debes quitar exactamente el mismo peso del otro lado para que no se caiga.
             </p>
             
             <div class="pt-4 border-t border-white/10 flex flex-wrap justify-between items-center gap-4">
-                <button onclick="completarLeccion(this, 50)" class="bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold px-5 py-2.5 rounded-xl text-xs transition cursor-pointer">
+                <button onclick="completarLeccion(this, 50)" class="bg-rose-500 hover:bg-rose-400 text-white font-extrabold px-5 py-2.5 rounded-xl text-xs transition cursor-pointer">
                     Completar Módulo (+50 XP)
                 </button>
             </div>
@@ -59,7 +59,7 @@
             localStorage.setItem('aprendeLibreState', JSON.stringify(state));
             
             btn.innerText = "✓ ¡Completada!";
-            btn.classList.replace('bg-indigo-600', 'bg-emerald-500');
+            btn.classList.replace('bg-rose-500', 'bg-emerald-500');
             btn.disabled = true;
         }
     </script>
