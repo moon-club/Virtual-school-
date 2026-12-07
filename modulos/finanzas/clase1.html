@@ -1,10 +1,9 @@
-```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Educación Financiera | AprendeLibre</title>
+    <title>Clase 1: Finanzas | AprendeLibre</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <style>
@@ -17,35 +16,36 @@
 
     <nav class="border-b border-white/10 bg-[#090d16]/80 sticky top-0 z-50 backdrop-blur-xl">
         <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
-            <!-- ../../ sube dos niveles para volver al index.html principal -->
+            <!-- Vuelve a la página principal -->
             <a href="../../index.html" class="inline-flex items-center gap-2 text-sm font-bold text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 px-4 py-2 rounded-xl transition">
                 <i class="ph-bold ph-arrow-left"></i> Volver al Campus
             </a>
             <span class="text-xs font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20 px-3 py-1 rounded-full">
-                Plugin: Vida Real
+                Finanzas • Clase 1
             </span>
         </div>
     </nav>
 
     <main class="flex-grow max-w-4xl mx-auto w-full px-4 py-10 space-y-8">
         <div class="space-y-3">
-            <div class="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center text-2xl">
-                <i class="ph-duotone ph-coins"></i>
-            </div>
-            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-white">Educación Financiera</h1>
-            <p class="text-slate-400 text-sm md:text-base">Entiende cómo proteger el valor de tu dinero, crear presupuestos reales y evitar deudas innecesarias.</p>
+            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-white">Clase 1: Entendiendo la Inflación</h1>
+            <p class="text-slate-400 text-sm md:text-base">Aprende por qué el dinero pierde valor con el tiempo y cómo proteger tus ahorros.</p>
         </div>
 
-        <div class="space-y-4">
-            <div class="glass-card p-6 rounded-3xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                <div class="space-y-1">
-                    <span class="text-xs font-bold text-amber-400">LECCIÓN 01</span>
-                    <h3 class="text-lg font-bold">¿Por qué sube todo? Entendiendo la Inflación</h3>
-                    <p class="text-xs text-slate-400">Cómo funciona el poder adquisitivo y estrategias básicas para resguardar ahorros.</p>
-                </div>
-                <button onclick="completarLeccion(this, 50)" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-5 py-2.5 rounded-xl text-xs transition shrink-0 cursor-pointer">
-                    Completar (+50 XP)
+        <div class="glass-card p-6 rounded-3xl space-y-4">
+            <p class="text-sm text-slate-300 leading-relaxed">
+                Aquí iría el contenido de tu clase, videos, ejemplos prácticos o ejercicios interactivos...
+            </p>
+            
+            <div class="pt-4 border-t border-white/10 flex flex-wrap justify-between items-center gap-4">
+                <button onclick="completarLeccion(this, 50)" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-5 py-2.5 rounded-xl text-xs transition cursor-pointer">
+                    Completar Clase (+50 XP)
                 </button>
+
+                <!-- Enlace directo a la siguiente clase dentro de la misma carpeta -->
+                <a href="clase2.html" class="inline-flex items-center gap-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 px-5 py-2.5 rounded-xl transition">
+                    Ir a Clase 2 <i class="ph-bold ph-arrow-right"></i>
+                </a>
             </div>
         </div>
     </main>
@@ -67,4 +67,3 @@
     </script>
 </body>
 </html>
-```
