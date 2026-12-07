@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ciencias y Lógica | AprendeLibre</title>
+    <title>Algoritmos y Lógica | AprendeLibre</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <style>
@@ -17,33 +17,32 @@
 
     <nav class="border-b border-white/10 bg-[#090d16]/80 sticky top-0 z-50 backdrop-blur-xl">
         <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
-            <a href="../../index.html" class="inline-flex items-center gap-2 text-sm font-bold text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 px-4 py-2 rounded-xl transition">
+            <a href="../../" class="inline-flex items-center gap-2 text-sm font-bold text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 px-4 py-2 rounded-xl transition">
                 <i class="ph-bold ph-arrow-left"></i> Volver al Campus
             </a>
-            <span class="text-xs font-bold bg-rose-500/10 text-rose-400 border border-rose-500/20 px-3 py-1 rounded-full">
-                Plugin: Académico
+            <span class="text-xs font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 px-3 py-1 rounded-full">
+                Tecnología • Módulo 1
             </span>
         </div>
     </nav>
 
     <main class="flex-grow max-w-4xl mx-auto w-full px-4 py-10 space-y-8">
         <div class="space-y-3">
-            <div class="w-12 h-12 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-400 flex items-center justify-center text-2xl">
-                <i class="ph-duotone ph-atom"></i>
+            <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center text-2xl">
+                <i class="ph-duotone ph-code"></i>
             </div>
-            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-white">Ciencias y Lógica</h1>
-            <p class="text-slate-400 text-sm md:text-base">Matemáticas, física y química explicadas de forma visual, práctica y sin memorización vacía.</p>
+            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-white">Algoritmos y Pensamiento Lógico</h1>
+            <p class="text-slate-400 text-sm md:text-base">Aprende cómo piensan las computadoras y cómo dividir problemas difíciles en pasos simples.</p>
         </div>
 
-        <div class="space-y-4">
-            <div class="glass-card p-6 rounded-3xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                <div class="space-y-1">
-                    <span class="text-xs font-bold text-rose-400">LECCIÓN 01</span>
-                    <h3 class="text-lg font-bold">Ecuaciones sin miedo: El arte de equilibrar</h3>
-                    <p class="text-xs text-slate-400">Entiende qué significa despejar una variable usando ejemplos visuales cotidianos.</p>
-                </div>
-                <button onclick="completarLeccion(this, 50)" class="bg-rose-500 hover:bg-rose-400 text-white font-extrabold px-5 py-2.5 rounded-xl text-xs transition shrink-0 cursor-pointer">
-                    Completar (+50 XP)
+        <div class="glass-card p-6 rounded-3xl space-y-4">
+            <p class="text-sm text-slate-300 leading-relaxed">
+                Un algoritmo no es más que una receta paso a paso para resolver un problema. Antes de escribir una sola línea de código, un buen programador diseña la lógica.
+            </p>
+            
+            <div class="pt-4 border-t border-white/10 flex flex-wrap justify-between items-center gap-4">
+                <button onclick="completarLeccion(this, 50)" class="bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold px-5 py-2.5 rounded-xl text-xs transition cursor-pointer">
+                    Completar Módulo (+50 XP)
                 </button>
             </div>
         </div>
@@ -60,7 +59,7 @@
             localStorage.setItem('aprendeLibreState', JSON.stringify(state));
             
             btn.innerText = "✓ ¡Completada!";
-            btn.classList.replace('bg-rose-500', 'bg-emerald-500');
+            btn.classList.replace('bg-indigo-600', 'bg-emerald-500');
             btn.disabled = true;
         }
     </script>
